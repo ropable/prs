@@ -49,21 +49,29 @@ LABEL org.opencontainers.image.description="DBCA Planning Referral System" \
   org.opencontainers.image.authors="asi@dbca.wa.gov.au"
 
 # Environment variables
+# GDAL_DATA must be set explicitly: otherwise GDAL logs warnings for missing
+# optional driver data, and source-built Fiona (arm64) probes for GDAL data
+# at import time rather than using a wheel that bundles it.
 ENV PYTHONUNBUFFERED=1 \
   PYTHONDONTWRITEBYTECODE=1 \
-  PATH="/app/.venv/bin:$PATH"
+  PATH="/app/.venv/bin:$PATH" \
+  GDAL_DATA=/usr/share/gdal
 
-# GDAL/GEOS/PROJ runtime libraries for django.contrib.gis. The DHI base has no
-# /etc/ld.so.cache, so ldconfig is required for Django's ctypes-based lookup.
+# GDAL/GEOS/PROJ runtime libraries for django.contrib.gis. gdal-data is a
+# dependency of libgdal36, but is listed explicitly because GDAL_DATA points
+# into it. The DHI base has no /etc/ld.so.cache, so ldconfig is required for
+# Django's ctypes-based lookup.
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
   --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
   apt-get update && apt-get install -y --no-install-recommends \
   libgdal36 \
+  gdal-data \
   libgeos-c1t64 \
   libproj25 \
   proj-data \
   libmagic1t64 \
-  && ldconfig
+  && ldconfig \
+  && test -d "${GDAL_DATA}"
 
 WORKDIR /app
 
