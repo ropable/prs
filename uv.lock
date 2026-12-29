@@ -899,7 +899,7 @@ wheels = [
 
 [[package]]
 name = "extract-msg"
-version = "0.58.3"
+version = "0.59.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -908,11 +908,12 @@ dependencies = [
     { name = "olefile" },
     { name = "red-black-tree-mod" },
     { name = "rtfde" },
+    { name = "tinycss2" },
     { name = "tzlocal" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/aa/d0/4f5afd5f2ce9ca7cd9f5d01ff5a1c41b9e61062037d809665872841b445d/extract_msg-0.58.3.tar.gz", hash = "sha256:2033871f1e6d475d82e7b726d3ec15c92bccff46094015d60f4d4dbfeadeb44b", size = 355552, upload-time = "2026-11-23T06:00:55.861Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/36/0a/c13fc66de753c188b7f0e825b3f656ed95f1f0a8bc922ab264edb4c2fc2b/extract_msg-0.59.0.tar.gz", hash = "sha256:0f6aa330978d83f189aa09ee24f082562751f5f41358844511f90232eeb72e80", size = 355717, upload-time = "2026-12-19T10:36:53.785Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/fb/f8f5d04fc9cb244b406c71e096c7fc96494840961e50d26e5e02ff0f622e/extract_msg-0.58.3-py3-none-any.whl", hash = "sha256:3a261d23bd6e0bb294ef4a519646ffc35cf520498e38eccf2b99bb7855b38814", size = 343762, upload-time = "2026-11-23T06:00:54.432Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/86/853f304de240ec2734d72db21bed9bd61a0c713c5e71d2c9f2a80e51a5b4/extract_msg-0.59.0-py3-none-any.whl", hash = "sha256:a338a3c48c83dc42d3e4a09546b29322440d9a0e2eb2f94950187aa34e30e823", size = 343518, upload-time = "2026-12-19T10:36:52.391Z" },
 ]
 
 [[package]]
@@ -1743,7 +1744,7 @@ requires-dist = [
     { name = "django-tasks-db", specifier = "==0.13.0" },
     { name = "django-valkey", extras = ["libvalkey"], specifier = "==0.5.0" },
     { name = "docx2txt", specifier = "==0.10" },
-    { name = "extract-msg", specifier = "==0.58.3" },
+    { name = "extract-msg", specifier = "==0.59.0" },
     { name = "fiona", specifier = "==1.10.1" },
     { name = "fudgeo", specifier = "==2.0.0" },
     { name = "geojson", specifier = "==3.3.0" },
@@ -2220,6 +2221,18 @@ wheels = [
 ]
 
 [[package]]
+name = "tinycss2"
+version = "1.5.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "webencodings" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a3/ae/2ca4913e5c0f09781d75482874c3a95db9105462a92ddd303c7d285d3df2/tinycss2-1.5.1.tar.gz", hash = "sha256:d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957", size = 88195, upload-time = "2025-11-23T10:29:10.082Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/45/c7b5c3168458db837e8ceab06dc77824e18202679d0463f0e8f002143a97/tinycss2-1.5.1-py3-none-any.whl", hash = "sha256:3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661", size = 28404, upload-time = "2025-11-23T10:29:08.676Z" },
+]
+
+[[package]]
 name = "tomli"
 version = "2.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2411,6 +2424,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/76/51/24f5c0587fcf736826a8cfc2a9f0e419d55a5aee647e1f2e7316f18bf04c/wcwidth-0.9.6-cp315-cp315t-win_amd64.whl", hash = "sha256:ace2d1ec80464ae5bd0e4413da13e2abc8ed170dbc0fc1c08455bfc6be12d6e4", size = 626592, upload-time = "2026-12-03T15:41:26.738Z" },
     { url = "https://files.pythonhosted.org/packages/30/66/0ce6bba4510e5306ebcef710bfa1d2a47064edd54c3ebf215f83ba0a5a7f/wcwidth-0.9.6-cp315-cp315t-win_arm64.whl", hash = "sha256:0b5a38cef327b072e608a27f2bbe6a5110c3ebe5e9afc353122dc8129d788b93", size = 625207, upload-time = "2026-12-03T15:41:28.293Z" },
     { url = "https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl", hash = "sha256:a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c", size = 329650, upload-time = "2026-12-03T15:41:29.774Z" },
+]
+
+[[package]]
+name = "webencodings"
+version = "0.6.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz", hash = "sha256:565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910", size = 15001, upload-time = "2026-08-15T14:22:57.549Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/77/c6/040cbc72480d789a5f40d63fb484d3106554c4dfa2d2b70ad5022057750f/webencodings-0.6.1-py3-none-any.whl", hash = "sha256:7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b", size = 8745, upload-time = "2026-08-15T14:22:56.31Z" },
 ]
 
 [[package]]
