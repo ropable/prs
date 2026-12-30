@@ -52,6 +52,27 @@ Variables below may also need to be defined in production (context-dependent):
     SLIP_PASSWORD="slip_password"
     SLIP_ESRI_FS_URL="https://wfs.slip.url.au/endpoint"
 
+Full-text search runs against Typesense; deployments that use it must define:
+
+    TYPESENSE_API_KEY="someApiKey"
+    TYPESENSE_HOST="localhost"
+    TYPESENSE_PORT=8108
+    TYPESENSE_PROTOCOL="http"
+
+Error and performance monitoring is via Sentry, enabled only when both a DSN
+and environment are defined:
+
+    SENTRY_DSN="https://key@host/project"
+    SENTRY_ENVIRONMENT="production"
+    SENTRY_SAMPLE_RATE=1.0                 # Error sampling rate
+    SENTRY_TRACES_SAMPLE_RATE=0.1          # Traces sampling, disabled if unset
+
+Server-side caching may optionally use Redis or Valkey (dummy cache otherwise):
+
+    REDIS_CACHE_HOST="redis://cache:6379/0"
+    REDIS_CACHE_PASSWORD="password"
+    VALKEY_CACHE_HOST="valkey://cache:6379/0"
+
 ## Media uploads
 
 By default, PRS assumes that user-uploaded media will be saved to Azure blob
@@ -123,6 +144,18 @@ Builds also publish BuildKit's registry cache to the same package as the
 `buildcache` tag (see `CACHE_TAG` in `docker-bake.hcl`). That tag is not a
 runnable image and must not be pulled or deployed; it lets repeat builds reuse
 layers. It is safe to delete from GHCR, but the next build will recreate it.
+
+The `typesense` target builds the customized Typesense image (see
+`Dockerfile.typesense`). Building only the application image (the default
+group) is `docker buildx bake app`; both images are built with
+`docker buildx bake all`.
+
+## Deployment
+
+Kubernetes manifests are managed with Kustomize in `kustomize/`, including
+`prod` and `uat` overlays. The base task worker deployment runs the image's
+default (gunicorn) command; the overlays replace it with
+`python manage.py db_worker`, so deploy via the overlays rather than the base.
 
 ## Pre-commit hooks
 
